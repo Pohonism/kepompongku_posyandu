@@ -93,7 +93,7 @@ class CadreAccountScreen extends ConsumerWidget {
                               ),
                               const SizedBox(height: 3),
                               Text(
-                                'ID: ${user?.cadreCode ?? 'KDR-3204-0012'} • ${AppStrings.helperSipVerified}',
+                                'NIK: ${user?.nik ?? '-'} • ${AppStrings.helperSipVerified}',
                                 style: AppTypography.caption.copyWith(
                                   color: AppColors.onSurfaceVariant,
                                 ),

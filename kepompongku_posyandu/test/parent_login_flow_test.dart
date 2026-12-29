@@ -110,7 +110,7 @@ void main() {
       expect(find.text(AppStrings.cadreLoginTitle), findsOneWidget);
 
       final textFields = find.byType(TextFormField);
-      await tester.enterText(textFields.at(0), 'KDR-3204-0012');
+      await tester.enterText(textFields.at(0), '3204125508900012');
       await tester.enterText(textFields.at(1), 'kader123');
       await tester.ensureVisible(find.text(AppStrings.enterCadrePortal));
       await tester.pumpAndSettle();

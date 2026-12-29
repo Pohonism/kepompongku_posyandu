@@ -17,7 +17,7 @@ import '../models/summary_models.dart';
 ///
 /// Kredensial login mock (hanya didokumentasikan di komentar kode, BUKAN di UI):
 /// - Orang Tua : `081234567890` / `rahasia123`
-/// - Kader     : `KDR-3204-0012` (atau NIK `3204125508900012`) / `kader123`
+/// - Kader     : NIK `3204125508900012` / `kader123`
 class MockDataStore {
   MockDataStore() {
     _seedInitialData();
@@ -75,6 +75,79 @@ class MockDataStore {
     yield* _queueStreamController.stream.map(
       (all) => all.where((e) => e.sessionId == sessionId).toList(),
     );
+  }
+
+  /// Nomor antrean berikutnya **per sesi** (ERD: KUNJUNGAN.no_antrean unik per JADWAL_POSYANDU).
+  int nextQueueNumber(String sessionId) {
+    var highest = 0;
+    for (final entry in queueEntries) {
+      if (entry.sessionId == sessionId && entry.queueNumber > highest) {
+        highest = entry.queueNumber;
+      }
+    }
+    return highest + 1;
+  }
+
+  /// ID antrean unik lintas sesi.
+  String nextQueueEntryId(String sessionId, int queueNumber) =>
+      'q-$sessionId-$queueNumber';
+
+  static const List<String> _shortMonths = [
+    'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
+    'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des',
+  ];
+
+  /// Mencatat imunisasi yang diberikan pada pemeriksaan final ke rekam/timeline
+  /// imunisasi anak (ERD: PEMBERIAN_IMUNISASI -> MASTER_IMUNISASI), lalu
+  /// memajukan jadwal berikutnya menjadi `bulanIni`.
+  void recordImmunizationGiven({
+    required String childId,
+    required String? immunizationGiven,
+    required DateTime date,
+  }) {
+    final given = immunizationGiven?.trim().toLowerCase() ?? '';
+    if (given.isEmpty || given.startsWith('tidak ada')) return;
+
+    final records = List<ImmunizationRecord>.from(
+      immunizationsByChild[childId] ?? const [],
+    );
+    final idx = records.indexWhere(
+      (r) =>
+          r.status != ImmunizationStatus.selesai &&
+          given.contains(r.name.toLowerCase()),
+    );
+    if (idx == -1) return;
+
+    final r = records[idx];
+    records[idx] = ImmunizationRecord(
+      id: r.id,
+      childId: r.childId,
+      name: r.name,
+      description: r.description,
+      recommendedAgeMonths: r.recommendedAgeMonths,
+      doneDate: date,
+      badgeText: '${date.day} ${_shortMonths[date.month - 1]} ${date.year}',
+      status: ImmunizationStatus.selesai,
+    );
+
+    final hasCurrent = records.any((e) => e.status == ImmunizationStatus.bulanIni);
+    if (!hasCurrent) {
+      final next = records.indexWhere((e) => e.status == ImmunizationStatus.mendatang);
+      if (next != -1) {
+        final n = records[next];
+        records[next] = ImmunizationRecord(
+          id: n.id,
+          childId: n.childId,
+          name: n.name,
+          description: n.description,
+          recommendedAgeMonths: n.recommendedAgeMonths,
+          badgeText: 'Bulan Ini',
+          upcomingScheduleNote: n.upcomingScheduleNote,
+          status: ImmunizationStatus.bulanIni,
+        );
+      }
+    }
+    immunizationsByChild[childId] = records;
   }
 
   void notifyQueueChanged() {

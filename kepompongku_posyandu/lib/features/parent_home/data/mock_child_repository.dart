@@ -52,9 +52,9 @@ class MockChildRepository implements ChildRepository {
       }
     }
     final child = await getChildById(childId);
-    final nextNumber = _store.queueEntries.length + 1;
+    final nextNumber = _store.nextQueueNumber(sessionId);
     final created = QueueEntry(
-      id: 'q-$nextNumber',
+      id: _store.nextQueueEntryId(sessionId, nextNumber),
       sessionId: sessionId,
       childId: child.id,
       childName: child.fullName,

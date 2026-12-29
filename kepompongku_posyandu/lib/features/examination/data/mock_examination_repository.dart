@@ -55,6 +55,13 @@ class MockExaminationRepository implements ExaminationRepository {
       );
     }
 
+    // Catat imunisasi yang diberikan ke timeline imunisasi anak
+    _store.recordImmunizationGiven(
+      childId: examination.childId,
+      immunizationGiven: examination.immunizationGiven,
+      date: examination.sessionDate,
+    );
+
     // Perbarui status antrean menjadi `selesai`
     final qIdx = _store.queueEntries.indexWhere(
       (q) => q.id == examination.queueEntryId,

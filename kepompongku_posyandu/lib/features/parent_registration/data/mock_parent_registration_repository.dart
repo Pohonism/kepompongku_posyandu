@@ -68,14 +68,14 @@ class MockParentRegistrationRepository implements ParentRegistrationRepository {
     _store.children.add(child);
 
     // Tambahkan juga ke antrean sesi aktif hari ini agar langsung siap diperiksa
-    final nextQueueNo = _store.queueEntries.length + 1;
+    final nextQueueNo = _store.nextQueueNumber(MockDataStore.todaySessionId);
     final ageMonths = AgeUtils.ageInMonths(
       birthDate: birthDate,
       referenceDate: AppConfig.mockCadreReferenceDate,
     );
     _store.queueEntries.add(
       QueueEntry(
-        id: 'q-$nextQueueNo',
+        id: _store.nextQueueEntryId(MockDataStore.todaySessionId, nextQueueNo),
         sessionId: MockDataStore.todaySessionId,
         childId: child.id,
         childName: child.fullName,

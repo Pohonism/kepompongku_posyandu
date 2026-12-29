@@ -36,7 +36,7 @@ flutter test
 | Peran | Identitas Masuk | Kata Sandi | Rute Tujuan |
 |---|---|---|---|
 | **Orang Tua** | `081234567890` | `rahasia123` | `/orang-tua/beranda` (Ibu Nurul Aini — 2 profil anak: Rayyan & Aisyah) |
-| **Kader / Bidan** | `KDR-3204-0012` *(atau NIK `3204125508900012`)* | `kader123` | `/kader/antrean` (Bidan Siti Aminah — Posyandu Balita Melati 03) |
+| **Kader / Bidan** | NIK `3204125508900012` | `kader123` | `/kader/antrean` (Bidan Siti Aminah — Posyandu Balita Melati 03) |
 
 ---
 
@@ -114,3 +114,8 @@ Spesifikasi lengkap skema database, contoh payload JSON `snake_case`, ERD relasi
 - `lib/core/services/export_service.dart` — Pembuatan/pengunduhan dokumen PDF kartu KMS.
 - `lib/core/services/qr_scanner_service.dart` — Integrasi kamera pemindai barcode/QR stiker Buku KIA.
 - `lib/core/services/contact_service.dart` — Tautan komunikasi langsung ke Bidan Pembina & Admin Puskesmas.
+
+## Perbaikan terbaru (selaras ERD)
+- **Timeline imunisasi maju**: pemeriksaan final yang mencatat imunisasi kini menandai rekam imunisasi anak `selesai` dan memajukan jadwal berikutnya (`MockDataStore.recordImmunizationGiven`).
+- **Nomor antrean per sesi**: `MockDataStore.nextQueueNumber(sessionId)` menghitung dari nomor tertinggi di sesi yang sama; ID antrean unik lintas sesi.
+- **Login kader memakai NIK petugas** (`PETUGAS.nik_petugas`); ID Kader (`KDR-...`) dihapus dari alur login karena tidak ada di ERD.

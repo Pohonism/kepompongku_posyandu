@@ -24,7 +24,7 @@ import 'parent_login_screen.dart';
 import 'role_selection_screen.dart';
 
 /// Layar #3 (`login_kader_posyandu`):
-/// Login Kader/Bidan dengan ID Kader/NIK, kata sandi, dan pemilihan Pangkalan Aktif.
+/// Login Kader/Bidan dengan NIK petugas, kata sandi, dan pemilihan Pangkalan Aktif.
 class CadreLoginScreen extends ConsumerStatefulWidget {
   const CadreLoginScreen({super.key});
 
@@ -247,6 +247,7 @@ class _CadreLoginScreenState extends ConsumerState<CadreLoginScreen> {
                         trailingLabel: AppStrings.helperSipVerified,
                         hintText: AppStrings.hintCadreId,
                         leadingIcon: Symbols.badge,
+                        keyboardType: TextInputType.number,
                         textInputAction: TextInputAction.next,
                         validator: AppValidators.cadreIdentifier,
                         onChanged: (_) =>

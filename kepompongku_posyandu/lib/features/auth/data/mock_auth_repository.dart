@@ -60,16 +60,13 @@ class MockAuthRepository implements AuthRepository {
     required bool rememberMe,
   }) async {
     await Future<void>.delayed(const Duration(milliseconds: 480));
-    final normalizedId = (AppValidators.normalizeCadreIdentifier(identifier) ??
-            identifier.trim())
-        .toLowerCase();
+    final normalizedNik = AppValidators.normalizeCadreIdentifier(identifier) ??
+        identifier.trim();
 
     AppUser? matched;
     for (final user in _store.users) {
       if (user.role != UserRole.cadre) continue;
-      final codeMatch = user.cadreCode?.toLowerCase() == normalizedId;
-      final nikMatch = user.nik?.toLowerCase() == normalizedId;
-      if (codeMatch || nikMatch) {
+      if (user.nik == normalizedNik) {
         matched = user;
         break;
       }

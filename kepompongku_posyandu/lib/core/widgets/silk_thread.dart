@@ -37,14 +37,16 @@ class SilkThread extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return IgnorePointer(
-      child: CustomPaint(
-        size: size,
-        painter: ThreadPainter(
-          anchor: anchor,
-          color: color,
-          secondaryColor: secondaryColor,
-          opacity: opacity,
-          isDashed: isDashed,
+      child: RepaintBoundary(
+        child: CustomPaint(
+          size: size,
+          painter: ThreadPainter(
+            anchor: anchor,
+            color: color,
+            secondaryColor: secondaryColor,
+            opacity: opacity,
+            isDashed: isDashed,
+          ),
         ),
       ),
     );
@@ -250,17 +252,25 @@ class ThreadPainter extends CustomPainter {
     required double dash,
     required double gap,
   }) {
-    final dashedPath = Path();
-    for (final PathMetric metric in source.computeMetrics()) {
-      double distance = 0;
-      while (distance < metric.length) {
-        final next = (distance + dash).clamp(0.0, metric.length);
-        dashedPath.addPath(metric.extractPath(distance, next), Offset.zero);
-        distance += dash + gap;
+    // Jalur putus-putus di-cache: `computeMetrics` + `extractPath` mahal bila
+    // dihitung ulang pada setiap kartu dan setiap repaint.
+    final key = '$dash|$gap|${source.getBounds()}';
+    final dashedPath = _dashCache.putIfAbsent(key, () {
+      final result = Path();
+      for (final PathMetric metric in source.computeMetrics()) {
+        double distance = 0;
+        while (distance < metric.length) {
+          final next = (distance + dash).clamp(0.0, metric.length);
+          result.addPath(metric.extractPath(distance, next), Offset.zero);
+          distance += dash + gap;
+        }
       }
-    }
+      return result;
+    });
     canvas.drawPath(dashedPath, paint);
   }
+
+  static final Map<String, Path> _dashCache = <String, Path>{};
 
   @override
   bool shouldRepaint(covariant ThreadPainter oldDelegate) {

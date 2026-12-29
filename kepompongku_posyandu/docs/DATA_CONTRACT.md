@@ -17,8 +17,8 @@ Merepresentasikan akun pengguna baik dengan peran **Orang Tua** (`parent`) maupu
 | `role` | `string` (`parent` \| `cadre`) | Tidak | Peran akses pengguna |
 | `full_name` | `string` | Tidak | Nama lengkap pengguna |
 | `phone` | `string` | Tidak | Nomor WhatsApp/HP terstandar (`08...` / E.164) |
-| `cadre_code` | `string` | Ya | Kode resmi kader/bidan (mis. `KDR-3204-0012`), wajib untuk `cadre` |
-| `nik` | `string` (16 digit) | Ya | Nomor Induk Kependudukan petugas/wali |
+| `cadre_code` | `string` | Ya | Tidak dipakai untuk login (tidak ada di ERD). Login kader memakai `nik` (`PETUGAS.nik_petugas`) |
+| `nik` | `string` (16 digit) | Ya | NIK petugas; wajib untuk `cadre` dan menjadi identitas login kader |
 | `avatar_url` | `string` | Ya | URL foto profil (opsional) |
 | `posyandu_id` | `string` | Ya | Referensi ke `posyandu.id` aktif |
 | `is_sip_verified` | `boolean` | Tidak | Status verifikasi SIP/penugasan Puskesmas |

@@ -25,7 +25,7 @@ void main() {
       final loginFuture = container
           .read(authSessionProvider.notifier)
           .loginCadre(
-            identifier: 'KDR-3204-0012',
+            identifier: '3204125508900012',
             password: 'kader123',
             posyanduId: MockDataStore.defaultPosyanduId,
             rememberMe: true,

@@ -52,6 +52,7 @@ class AppBackground extends StatelessWidget {
                 color: AppColors.primaryFixed,
                 secondaryColor: AppColors.secondary,
                 opacity: 0.16,
+                isDashed: false,
               ),
             ),
           content,
@@ -113,7 +114,7 @@ class _AtmosphericGrainPainter extends CustomPainter {
       ..color = AppColors.primary.withValues(alpha: 0.03)
       ..style = PaintingStyle.fill;
 
-    for (int i = 0; i < 110; i++) {
+    for (int i = 0; i < 40; i++) {
       final dx = rng.nextDouble() * size.width;
       final dy = rng.nextDouble() * size.height;
       final radius = 0.5 + rng.nextDouble() * 0.8;
@@ -139,9 +140,8 @@ class _AtmosphericGrainPainter extends CustomPainter {
           : (i.isEven ? AppColors.primary : AppColors.secondaryFixed);
 
       final glowPaint = Paint()
-        ..color = starColor.withValues(alpha: 0.16)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4);
-      canvas.drawCircle(pos, 4, glowPaint);
+        ..color = starColor.withValues(alpha: 0.10);
+      canvas.drawCircle(pos, 5, glowPaint);
 
       final corePaint = Paint()..color = starColor.withValues(alpha: 0.55);
       canvas.drawCircle(pos, i == 3 ? 2.0 : 1.4, corePaint);

@@ -85,7 +85,7 @@ abstract final class AppStrings {
   static const String errPasswordMinLength =
       'Kata sandi minimal terdiri dari 6 karakter.';
   static const String errCadreIdentifierRequired =
-      'Masukkan ID Kader (mis. 32040012 atau KDR-3204-0012) atau 16 digit NIK.';
+      'Masukkan NIK petugas yang terdiri dari 16 digit angka.';
   static const String errNikLength =
       'NIK balita harus terdiri dari tepat 16 digit angka.';
   static const String errInvalidNumber = 'Masukkan angka desimal yang valid.';
@@ -121,9 +121,9 @@ abstract final class AppStrings {
   static const String cadreLoginTitle = 'Masuk Kader Posyandu';
   static const String cadreLoginSubtitle =
       'Akses kredensial resmi untuk pencatatan e-PPGBM, antrean balita, dan layanan posyandu.';
-  static const String labelCadreId = 'ID Kader / NIK Petugas';
+  static const String labelCadreId = 'NIK Petugas';
   static const String helperSipVerified = 'Terverifikasi SIP';
-  static const String hintCadreId = 'Contoh: 32040012 atau NIK';
+  static const String hintCadreId = '16 digit NIK petugas';
   static const String hintCadrePassword = 'Masukkan kata sandi akun';
   static const String labelActiveBase = 'Pangkalan Aktif:';
   static const String rememberOnTablet = 'Ingat saya di tablet/posko ini';
@@ -145,7 +145,7 @@ abstract final class AppStrings {
   static const String errParentCredentialsInvalid =
       'Nomor WhatsApp atau kata sandi belum sesuai. Silakan periksa kembali atau hubungi Kader Posyandu.';
   static const String errCadreCredentialsInvalid =
-      'ID Kader/NIK atau kata sandi belum sesuai. Pastikan kredensial petugas Anda terdaftar aktif.';
+      'NIK atau kata sandi belum sesuai. Pastikan kredensial petugas Anda terdaftar aktif.';
   static const String posyanduPickerTitle = 'Pilih Pangkalan Posyandu Aktif';
   static const String posyanduPickerSubtitle =
       'Pilih unit Posyandu atau Poskesdes tempat Anda bertugas pada sesi ini.';

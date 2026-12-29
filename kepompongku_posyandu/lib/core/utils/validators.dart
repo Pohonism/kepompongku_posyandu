@@ -39,24 +39,17 @@ abstract final class AppValidators {
 
   static final RegExp _nikRegex = RegExp(r'^[0-9]{16}$');
 
-  /// Awalan `KDR` opsional + 8 digit (4+4). Pemisah dibuang lebih dulu.
-  static final RegExp _cadreCodeRegex = RegExp(r'^(?:KDR)?([0-9]{4})([0-9]{4})$');
   static final RegExp _separatorRegex = RegExp(r'[\s\-_./]');
 
-  /// Menormalkan ID Kader agar mudah diketik. Contoh yang diterima:
-  /// `32040012`, `kdr 3204 0012`, `KDR-3204-0012`, `kdr32040012` -> `KDR-3204-0012`.
-  /// NIK 16 digit dikembalikan apa adanya. Mengembalikan `null` bila tidak valid.
+  /// Menormalkan NIK petugas (16 digit). Spasi/pemisah dibuang.
+  /// Mengembalikan `null` bila bukan 16 digit angka.
   static String? normalizeCadreIdentifier(String? value) {
     if (value == null) return null;
-    final compact = value.toUpperCase().replaceAll(_separatorRegex, '');
-    if (compact.isEmpty) return null;
-    if (_nikRegex.hasMatch(compact)) return compact;
-    final match = _cadreCodeRegex.firstMatch(compact);
-    if (match == null) return null;
-    return 'KDR-${match.group(1)}-${match.group(2)}';
+    final compact = value.replaceAll(_separatorRegex, '');
+    return _nikRegex.hasMatch(compact) ? compact : null;
   }
 
-  /// ID Kader (mis. `32040012` / `KDR-3204-0012`) atau 16 digit NIK.
+  /// Login kader memakai NIK petugas 16 digit (ERD: PETUGAS.nik_petugas).
   static String? cadreIdentifier(String? value) {
     if (value == null || value.trim().isEmpty) {
       return AppStrings.errRequiredField;

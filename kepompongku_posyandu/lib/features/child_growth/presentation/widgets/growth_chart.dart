@@ -47,12 +47,14 @@ class GrowthChart extends StatelessWidget {
             duration: const Duration(milliseconds: 420),
             curve: Curves.easeOutCubic,
             builder: (context, progress, _) {
-              return CustomPaint(
-                painter: _WhoGrowthChartPainter(
-                  points: points,
-                  whoBand: whoBand,
-                  maxMonthAxis: maxMonthAxis,
-                  progress: progress,
+              return RepaintBoundary(
+                child: CustomPaint(
+                  painter: _WhoGrowthChartPainter(
+                    points: points,
+                    whoBand: whoBand,
+                    maxMonthAxis: maxMonthAxis,
+                    progress: progress,
+                  ),
                 ),
               );
             },
