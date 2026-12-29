@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/config/app_config.dart';
+import '../../../../core/supabase/supabase_providers.dart';
 import '../../../../shared/mock/mock_data.dart';
 import '../../../../shared/models/child.dart';
 import '../../../../shared/models/growth_models.dart';
@@ -16,7 +17,7 @@ final growthRepositoryProvider = Provider<GrowthRepository>((ref) {
   if (AppConfig.useMockData) {
     return MockGrowthRepository(store: ref.watch(mockDataStoreProvider));
   }
-  return const RemoteGrowthRepository();
+  return RemoteGrowthRepository(client: ref.watch(supabaseClientProvider));
 });
 
 class SelectedGrowthMetricNotifier extends Notifier<GrowthMetricKind> {

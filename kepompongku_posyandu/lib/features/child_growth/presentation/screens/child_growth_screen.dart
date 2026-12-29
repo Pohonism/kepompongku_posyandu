@@ -70,7 +70,7 @@ class ChildGrowthScreen extends ConsumerWidget {
     final selectedMetric = ref.watch(selectedGrowthMetricProvider);
     final isWeight = selectedMetric == GrowthMetricKind.weight;
     final child = data.child;
-    final ageMonths = child.ageInMonthsAt(AppConfig.mockParentReferenceDate);
+    final ageMonths = child.ageInMonthsAt(AppConfig.parentReferenceDate);
 
     final activeValue = isWeight
         ? (child.lastWeightKg?.toStringAsFixed(1) ?? '-')

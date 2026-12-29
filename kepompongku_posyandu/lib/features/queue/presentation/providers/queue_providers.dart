@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/config/app_config.dart';
 import '../../../../shared/mock/mock_data.dart';
 import '../../../../shared/models/enums.dart';
 import '../../../../shared/models/posyandu_session.dart';
@@ -61,7 +62,13 @@ final todaySessionBannerProvider = FutureProvider<PosyanduSession?>((
 });
 
 final todayQueueListProvider = FutureProvider<List<QueueEntry>>((ref) async {
-  final sessionId = ref.watch(activeQueueSessionIdProvider);
+  var sessionId = ref.watch(activeQueueSessionIdProvider);
+  if (!AppConfig.useMockData && sessionId == MockDataStore.todaySessionId) {
+    final activeSession = await ref.watch(todaySessionBannerProvider.future);
+    if (activeSession != null) {
+      sessionId = activeSession.id;
+    }
+  }
   return ref.watch(queueRepositoryProvider).getQueue(sessionId: sessionId);
 });
 

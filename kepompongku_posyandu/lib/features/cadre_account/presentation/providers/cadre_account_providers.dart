@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/config/app_config.dart';
+import '../../../../core/supabase/supabase_providers.dart';
 import '../../../../shared/mock/mock_data.dart';
 import '../../../../shared/models/summary_models.dart';
 import '../../../auth/presentation/providers/auth_providers.dart';
@@ -12,7 +13,7 @@ final cadreAccountRepositoryProvider = Provider<CadreAccountRepository>((ref) {
   if (AppConfig.useMockData) {
     return MockCadreAccountRepository(store: ref.watch(mockDataStoreProvider));
   }
-  return const RemoteCadreAccountRepository();
+  return RemoteCadreAccountRepository(client: ref.watch(supabaseClientProvider));
 });
 
 final cadreMonthlySummaryProvider = FutureProvider<CadreMonthlySummary>((

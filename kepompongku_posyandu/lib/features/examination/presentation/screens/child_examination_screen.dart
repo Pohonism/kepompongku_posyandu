@@ -240,7 +240,7 @@ class _ChildExaminationScreenState
       motherName: entry.motherName,
       childNikMasked: entry.childNikMasked,
       sessionId: entry.sessionId,
-      sessionDate: AppConfig.mockCadreReferenceDate,
+      sessionDate: AppConfig.cadreReferenceDate,
       queueEntryId: entry.id,
       weightKg: bb,
       prevWeightKg: entry.lastWeightKg,

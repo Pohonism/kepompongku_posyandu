@@ -17,6 +17,7 @@ import '../../../queue/domain/queue_repository.dart';
 import '../../../schedule/data/mock_session_repository.dart';
 import '../../../schedule/data/remote_session_repository.dart';
 import '../../../schedule/domain/session_repository.dart';
+import '../../../../core/supabase/supabase_providers.dart';
 import '../../data/mock_child_repository.dart';
 import '../../data/remote_child_repository.dart';
 import '../../domain/child_repository.dart';
@@ -25,28 +26,30 @@ final childRepositoryProvider = Provider<ChildRepository>((ref) {
   if (AppConfig.useMockData) {
     return MockChildRepository(store: ref.watch(mockDataStoreProvider));
   }
-  return const RemoteChildRepository();
+  return RemoteChildRepository(client: ref.watch(supabaseClientProvider));
 });
 
 final sessionRepositoryProvider = Provider<SessionRepository>((ref) {
   if (AppConfig.useMockData) {
     return MockSessionRepository(store: ref.watch(mockDataStoreProvider));
   }
-  return const RemoteSessionRepository();
+  return RemoteSessionRepository(client: ref.watch(supabaseClientProvider));
 });
 
 final queueRepositoryProvider = Provider<QueueRepository>((ref) {
   if (AppConfig.useMockData) {
     return MockQueueRepository(store: ref.watch(mockDataStoreProvider));
   }
-  return const RemoteQueueRepository();
+  return RemoteQueueRepository(client: ref.watch(supabaseClientProvider));
 });
 
 final immunizationRepositoryProvider = Provider<ImmunizationRepository>((ref) {
   if (AppConfig.useMockData) {
     return MockImmunizationRepository(store: ref.watch(mockDataStoreProvider));
   }
-  return const RemoteImmunizationRepository();
+  return RemoteImmunizationRepository(
+    client: ref.watch(supabaseClientProvider),
+  );
 });
 
 class SelectedParentChildIdNotifier extends Notifier<String?> {

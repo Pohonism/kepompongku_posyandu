@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/utils/immunization_timeline.dart';
 import '../models/app_user.dart';
 import '../models/child.dart';
 import '../models/enums.dart';
@@ -92,62 +93,19 @@ class MockDataStore {
   String nextQueueEntryId(String sessionId, int queueNumber) =>
       'q-$sessionId-$queueNumber';
 
-  static const List<String> _shortMonths = [
-    'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
-    'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des',
-  ];
-
-  /// Mencatat imunisasi yang diberikan pada pemeriksaan final ke rekam/timeline
-  /// imunisasi anak (ERD: PEMBERIAN_IMUNISASI -> MASTER_IMUNISASI), lalu
-  /// memajukan jadwal berikutnya menjadi `bulanIni`.
+  /// Mencatat imunisasi yang diberikan pada pemeriksaan final ke timeline anak.
   void recordImmunizationGiven({
     required String childId,
     required String? immunizationGiven,
     required DateTime date,
   }) {
-    final given = immunizationGiven?.trim().toLowerCase() ?? '';
-    if (given.isEmpty || given.startsWith('tidak ada')) return;
-
-    final records = List<ImmunizationRecord>.from(
-      immunizationsByChild[childId] ?? const [],
+    final current = immunizationsByChild[childId];
+    if (current == null) return;
+    immunizationsByChild[childId] = ImmunizationTimeline.markGiven(
+      current,
+      immunizationGiven,
+      date,
     );
-    final idx = records.indexWhere(
-      (r) =>
-          r.status != ImmunizationStatus.selesai &&
-          given.contains(r.name.toLowerCase()),
-    );
-    if (idx == -1) return;
-
-    final r = records[idx];
-    records[idx] = ImmunizationRecord(
-      id: r.id,
-      childId: r.childId,
-      name: r.name,
-      description: r.description,
-      recommendedAgeMonths: r.recommendedAgeMonths,
-      doneDate: date,
-      badgeText: '${date.day} ${_shortMonths[date.month - 1]} ${date.year}',
-      status: ImmunizationStatus.selesai,
-    );
-
-    final hasCurrent = records.any((e) => e.status == ImmunizationStatus.bulanIni);
-    if (!hasCurrent) {
-      final next = records.indexWhere((e) => e.status == ImmunizationStatus.mendatang);
-      if (next != -1) {
-        final n = records[next];
-        records[next] = ImmunizationRecord(
-          id: n.id,
-          childId: n.childId,
-          name: n.name,
-          description: n.description,
-          recommendedAgeMonths: n.recommendedAgeMonths,
-          badgeText: 'Bulan Ini',
-          upcomingScheduleNote: n.upcomingScheduleNote,
-          status: ImmunizationStatus.bulanIni,
-        );
-      }
-    }
-    immunizationsByChild[childId] = records;
   }
 
   void notifyQueueChanged() {

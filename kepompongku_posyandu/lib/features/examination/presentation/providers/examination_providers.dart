@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/config/app_config.dart';
+import '../../../../core/supabase/supabase_providers.dart';
 import '../../../../shared/mock/mock_data.dart';
 import '../../../../shared/models/examination.dart';
 import '../../../../shared/models/queue_entry.dart';
@@ -14,7 +15,7 @@ final examinationRepositoryProvider = Provider<ExaminationRepository>((ref) {
   if (AppConfig.useMockData) {
     return MockExaminationRepository(store: ref.watch(mockDataStoreProvider));
   }
-  return const RemoteExaminationRepository();
+  return RemoteExaminationRepository(client: ref.watch(supabaseClientProvider));
 });
 
 class ExaminationFormBootstrap {

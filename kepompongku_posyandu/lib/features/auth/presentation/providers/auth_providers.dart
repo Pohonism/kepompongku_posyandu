@@ -4,6 +4,7 @@ import '../../../../core/config/app_config.dart';
 import '../../../../core/error/app_exception.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../core/services/service_providers.dart';
+import '../../../../core/supabase/supabase_providers.dart';
 import '../../../../shared/mock/mock_data.dart';
 import '../../../../shared/models/app_user.dart';
 import '../../../../shared/models/posyandu.dart';
@@ -21,14 +22,17 @@ final authRepositoryProvider = Provider<AuthRepository>((ref) {
       sessionStorage: ref.watch(sessionStorageProvider),
     );
   }
-  return const RemoteAuthRepository();
+  return RemoteAuthRepository(
+    client: ref.watch(supabaseClientProvider),
+    sessionStorage: ref.watch(sessionStorageProvider),
+  );
 });
 
 final posyanduRepositoryProvider = Provider<PosyanduRepository>((ref) {
   if (AppConfig.useMockData) {
     return MockPosyanduRepository(store: ref.watch(mockDataStoreProvider));
   }
-  return const RemotePosyanduRepository();
+  return RemotePosyanduRepository(client: ref.watch(supabaseClientProvider));
 });
 
 final posyanduListProvider = FutureProvider<List<Posyandu>>((ref) {
@@ -87,7 +91,22 @@ class AuthSessionState {
 class AuthSessionNotifier extends Notifier<AuthSessionState> {
   @override
   AuthSessionState build() {
+    if (!AppConfig.useMockData) {
+      Future.microtask(_restoreSessionIfAvailable);
+    }
     return const AuthSessionState();
+  }
+
+  Future<void> _restoreSessionIfAvailable() async {
+    final restored = await ref.read(authRepositoryProvider).restoreSession();
+    if (restored != null && state.user == null) {
+      if (restored.posyanduId != null) {
+        ref
+            .read(selectedPosyanduIdProvider.notifier)
+            .select(restored.posyanduId!);
+      }
+      state = AuthSessionState(user: restored);
+    }
   }
 
   void clearError() {

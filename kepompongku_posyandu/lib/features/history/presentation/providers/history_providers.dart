@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/config/app_config.dart';
 import '../../../../core/services/service_providers.dart';
+import '../../../../core/supabase/supabase_providers.dart';
 import '../../../../shared/mock/mock_data.dart';
 import '../../../../shared/models/enums.dart';
 import '../../../../shared/models/examination.dart';
@@ -15,7 +16,7 @@ final historyRepositoryProvider = Provider<HistoryRepository>((ref) {
   if (AppConfig.useMockData) {
     return MockHistoryRepository(store: ref.watch(mockDataStoreProvider));
   }
-  return const RemoteHistoryRepository();
+  return RemoteHistoryRepository(client: ref.watch(supabaseClientProvider));
 });
 
 class SelectedHistoryFilterNotifier extends Notifier<HistoryFilterOption> {

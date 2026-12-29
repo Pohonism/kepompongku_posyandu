@@ -42,7 +42,7 @@ class SessionCard extends StatelessWidget {
 
     final countdown = AppDateUtils.formatCountdownLabel(
       targetDate: session.date,
-      referenceDate: AppConfig.mockCadreReferenceDate,
+      referenceDate: AppConfig.cadreReferenceDate,
     );
 
     return CocoonCard(

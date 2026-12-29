@@ -58,7 +58,7 @@ class _TodayQueueScreenState extends ConsumerState<TodayQueueScreen> {
     final searchQuery = ref.watch(queueSearchQueryProvider);
 
     final sessionDate =
-        sessionAsync.asData?.value?.date ?? AppConfig.mockCadreReferenceDate;
+        sessionAsync.asData?.value?.date ?? AppConfig.cadreReferenceDate;
     final dutyCadres =
         sessionAsync.asData?.value?.onDutyCadres ?? 'Bidan Siti & Kader Nita';
 

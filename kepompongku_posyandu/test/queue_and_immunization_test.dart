@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kepompongku_posyandu/core/utils/immunization_timeline.dart';
 import 'package:kepompongku_posyandu/shared/mock/mock_data.dart';
 import 'package:kepompongku_posyandu/shared/models/enums.dart';
 
@@ -59,5 +60,23 @@ void main() {
       final after = store.immunizationsByChild[childId]!.map((r) => r.status).toList();
       expect(after, before);
     });
+  });
+
+  test('ImmunizationTimeline.markGiven memajukan jadwal berikutnya', () {
+    final store = MockDataStore();
+    final records = store.immunizationsByChild[MockDataStore.aisyahHumairaChildId]!;
+    final pending = records.where((r) => r.status != ImmunizationStatus.selesai).toList();
+    if (pending.isEmpty) return;
+
+    final result = ImmunizationTimeline.markGiven(
+      records,
+      pending.first.name,
+      DateTime(2024, 5, 16),
+    );
+    expect(result.length, records.length);
+    expect(
+      result.firstWhere((r) => r.id == pending.first.id).status,
+      ImmunizationStatus.selesai,
+    );
   });
 }

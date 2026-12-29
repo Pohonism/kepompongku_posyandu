@@ -81,7 +81,7 @@ class _ParentHomeScreenState extends ConsumerState<ParentHomeScreen> {
     final user = ref.watch(authSessionProvider).user;
     final greeting = AppDateUtils.greetingForTime();
     final parentName = user?.shortGreetingName ?? 'Ibu Nurul';
-    final refDate = AppConfig.mockParentReferenceDate;
+    final refDate = AppConfig.parentReferenceDate;
 
     final activeChild = data.activeChild;
     final ageMonths = activeChild.ageInMonthsAt(refDate);

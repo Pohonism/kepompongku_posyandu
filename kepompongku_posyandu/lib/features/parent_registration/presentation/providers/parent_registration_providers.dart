@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/config/app_config.dart';
+import '../../../../core/supabase/supabase_providers.dart';
 import '../../../../shared/mock/mock_data.dart';
 import '../../data/mock_parent_registration_repository.dart';
 import '../../data/remote_parent_registration_repository.dart';
@@ -15,7 +16,9 @@ final parentRegistrationRepositoryProvider =
           store: ref.watch(mockDataStoreProvider),
         );
       }
-      return const RemoteParentRegistrationRepository();
+      return RemoteParentRegistrationRepository(
+        client: ref.watch(supabaseClientProvider),
+      );
     });
 
 /// Generator kata sandi sementara 8–10 karakter alfanumerik mudah dibaca
